@@ -1,9 +1,5 @@
 import { TargetConfiguration, Tree } from '@nx/devkit';
-import type {
-  TypescriptAst,
-  CompilerOptions,
-  SourceFile,
-} from '@nx/devkit/internal';
+import type { TypescriptAst, tsTypes } from '@nx/devkit/internal';
 import { findNodes } from '@nx/js';
 import { ensureTypescript } from '@nx/js/internal';
 import type * as ts from 'typescript';
@@ -48,7 +44,7 @@ export function safeFileDelete(tree: Tree, path: string): boolean {
 
 export type TsConfig = {
   extends: string;
-  compilerOptions: CompilerOptions;
+  compilerOptions: tsTypes.CompilerOptions;
   files?: string[];
   include?: string[];
   exclude?: string[];
@@ -183,7 +179,7 @@ export function isTheFileAStory(tree: Tree, path: string): boolean {
   return fileIsStory;
 }
 
-export function getTsSourceFile(host: Tree, path: string): SourceFile {
+export function getTsSourceFile(host: Tree, path: string): tsTypes.SourceFile {
   const buffer = host.read(path);
   if (!buffer) {
     throw new Error(`Could not read TS file (${path}).`);
