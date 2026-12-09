@@ -871,6 +871,7 @@ module.exports.closeDbConnection = nativeBinding.closeDbConnection
 module.exports.closeOrchestratorDbConnections = nativeBinding.closeOrchestratorDbConnections
 module.exports.connectToNxDb = nativeBinding.connectToNxDb
 module.exports.copy = nativeBinding.copy
+module.exports.createOutput = nativeBinding.createOutput
 module.exports.detectAiAgent = nativeBinding.detectAiAgent
 module.exports.diffJson = nativeBinding.diffJson
 module.exports.directlyTouchedProjects = nativeBinding.directlyTouchedProjects

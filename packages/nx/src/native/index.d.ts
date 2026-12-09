@@ -79,7 +79,6 @@ export declare class ChildProcess {
 }
 
 export declare class DynamicOutput {
-  constructor(options: DynamicOutputOptions)
   /** Whether rendering is done, as run-many's is with no projects */
   startCommand(): boolean
   endCommand(): void
@@ -420,7 +419,6 @@ export declare class TaskOrchestrator {
 }
 
 export declare class TerminalOutput {
-  constructor(options: TerminalOutputOptions)
   /** `targets` is `formatTargetsAndProjects`' text, when there are tasks */
   startCommand(targets?: string | undefined | null, columns?: number | undefined | null): void
   endCommand(targets?: string | undefined | null, columns?: number | undefined | null): void
@@ -431,7 +429,6 @@ export declare class TerminalOutput {
 }
 
 export declare class TuiSummary {
-  constructor(options: TuiSummaryOptions)
   startTasks(taskIds: Array<string>): void
   appendTaskOutput(taskId: string, output: string): void
   printTaskTerminalOutput(taskId: string, status: string, output: string): void
@@ -771,6 +768,9 @@ export interface ContinuousExit {
 
 export declare function copy(src: string, dest: string): number
 
+/** The renderer a run's output style needs */
+export declare function createOutput(settings: OutputSettings): TerminalOutput | DynamicOutput | TuiSummary
+
 export interface DepsOutputsInput {
   dependentTasksOutputFiles: string
   transitive?: boolean
@@ -795,38 +795,9 @@ export declare function diffJson(lhs: string, rhs: string): Array<JsonChange> | 
  */
 export declare function directlyTouchedProjects(projectGraph: ExternalObject<ProjectGraph>, touchedFiles: Array<string>): Array<string>
 
-export interface DynamicOutputOptions {
-  runOne: boolean
-  tasks: Array<DynamicTask>
-  initiatingProject?: string
-  /** run-one's first task's target */
-  targetName: string
-  /** `formatTargetsAndProjects`' text */
-  targets: string
-  /** run-many's `projectNames.length` */
-  projectCount: number
-  /** `formatFlags(EXTENDED_LEFT_PAD, …)` of each override */
-  overrideLines: Array<string>
-  /** run-many's `overrides.verbose === true` */
-  verbose: boolean
-  /** `args.parallel`, when an integer */
-  parallel?: number
-  /** `!isNxCloudUsed(readNxJson())`: the `nx view-logs` hint may show */
-  viewLogs: boolean
-  /** `isLogGroupingEnabled()` */
-  grouping: boolean
-  colors: boolean
-  columns?: number
-}
-
 export interface DynamicResult {
   taskId: string
   status: string
-}
-
-export interface DynamicTask {
-  id: string
-  project: string
 }
 
 /** `output`'s `ensureLineStart`, decided where the queue is written */
@@ -1392,6 +1363,37 @@ export interface OutputFile {
    * JavaScript number.
    */
   stamp: string
+}
+
+/** What JS knows of a run that its renderer needs */
+export interface OutputSettings {
+  /**
+   * `runOne`, `runMany`, `summary` or `invokeRunner` for static output,
+   * `dynamic`, or `tui` for the summary the TUI prints at exit
+   */
+  kind: string
+  tasks: Array<TerminalTask>
+  projectNames: Array<string>
+  initiatingProject?: string
+  /** `formatFlags` of each override */
+  overrideLines: Array<string>
+  /** `printsFullTaskOutput(args)` */
+  printsFullOutput: boolean
+  runOne: boolean
+  /** Run-one's target */
+  target?: string
+  /** `formatTargetsAndProjects`' text, for dynamic output */
+  targets?: string
+  /** `overrides.verbose === true` */
+  verbose: boolean
+  /** `args.parallel`, when an integer */
+  parallel?: number
+  /** `!isNxCloudUsed(readNxJson())`: the `nx view-logs` hint may show */
+  viewLogs: boolean
+  /** A leaf of the task graph is continuous, so the run ends cancelled */
+  continuousLeaf: boolean
+  colors: boolean
+  columns?: number
 }
 
 /**
@@ -1996,21 +1998,6 @@ export interface TaskUltracacheSettings {
   includeUnstableFiles?: boolean
 }
 
-export interface TerminalOutputOptions {
-  /** `runOne`, `runMany`, `summary` or `invokeRunner` */
-  style: string
-  tasks: Array<TerminalTask>
-  projectNames: Array<string>
-  initiatingProject?: string
-  /** run-many's `With additional flags:` lines, formatted */
-  overrideLines: Array<string>
-  /** `printsFullTaskOutput(args)` */
-  printsFullOutput: boolean
-  /** `isLogGroupingEnabled()` */
-  grouping: boolean
-  colors: boolean
-}
-
 export interface TerminalOutputRecord {
   hash: string
   /**
@@ -2058,24 +2045,6 @@ export interface TuiCliArgs {
 export interface TuiConfig {
   autoExit?: boolean | number | undefined
   suppressHints?: boolean
-}
-
-export interface TuiSummaryOptions {
-  taskCount: number
-  /** `initiatingProject && targets?.length === 1` */
-  runOne: boolean
-  initiatingProject?: string
-  /** run-one's one target */
-  target?: string
-  /** A leaf of the task graph is continuous, so the run ends cancelled */
-  continuousLeaf: boolean
-  /** `formatFlags(EXTENDED_LEFT_PAD, …)` of each override */
-  overrideLines: Array<string>
-  /** `!isNxCloudUsed(readNxJson())`: the `nx view-logs` hint may show */
-  viewLogs: boolean
-  /** `isLogGroupingEnabled()` */
-  grouping: boolean
-  colors: boolean
 }
 
 export interface TuiSummaryResult {
