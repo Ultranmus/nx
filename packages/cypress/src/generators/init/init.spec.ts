@@ -1,6 +1,7 @@
 import '@nx/devkit/internal-testing-utils/mock-project-graph';
 
-import { NxJsonConfiguration, readJson, Tree, updateJson } from '@nx/devkit';
+import { NxJsonConfiguration } from '@nx/devkit/workspace';
+import { readJson, Tree, updateJson } from '@nx/devkit/generators';
 import { createTreeWithEmptyWorkspace } from '@nx/devkit/testing';
 
 import { cypressVersion } from '../../utils/versions';

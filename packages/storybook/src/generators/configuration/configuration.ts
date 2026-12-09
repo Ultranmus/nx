@@ -1,15 +1,15 @@
 import {
   addDependenciesToPackageJson,
-  detectPackageManager,
   formatFiles,
   GeneratorCallback,
-  logger,
   readProjectConfiguration,
   runTasksInSerial,
   getDependencyVersionFromPackageJson,
   Tree,
-} from '@nx/devkit';
-import { acknowledgeBuildScripts } from '@nx/devkit/internal';
+} from '@nx/devkit/generators';
+import { detectPackageManager } from '@nx/devkit/workspace';
+import { logger } from '@nx/devkit/utils';
+import { acknowledgeBuildScripts } from '@nx/devkit/internals/workspace';
 import { coerce, gte, major, minVersion } from 'semver';
 import { initGenerator as jsInitGenerator } from '@nx/js';
 

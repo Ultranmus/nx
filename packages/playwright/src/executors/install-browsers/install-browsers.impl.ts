@@ -1,4 +1,5 @@
-import { logger, type ExecutorContext } from '@nx/devkit';
+import { logger } from '@nx/devkit/utils';
+import { type ExecutorContext } from '@nx/devkit/executors';
 import {
   describeRefusal,
   ensureOwnedPrivateDir,
@@ -12,8 +13,8 @@ import {
   NX_TMP_DIR,
   NX_USER_TMP_DIR,
   quoteShellArg,
-  runCommandsExecutor,
-} from '@nx/devkit/internal';
+} from '@nx/devkit/internals/utils';
+import { runCommandsExecutor } from '@nx/devkit/internals/executors';
 import { spawnSync } from 'node:child_process';
 import { accessSync, constants, existsSync } from 'node:fs';
 import { homedir } from 'node:os';

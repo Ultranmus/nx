@@ -1,13 +1,13 @@
 import {
   getDependencyVersionFromPackageJson,
-  joinPathFragments,
   type Tree,
-} from '@nx/devkit';
+} from '@nx/devkit/generators';
+import { joinPathFragments } from '@nx/devkit/utils';
 import {
   AggregatedLog,
   toProjectRelativePath,
-  tsquery,
-} from '@nx/devkit/internal';
+} from '@nx/devkit/internals/generators';
+import { tsquery } from '@nx/devkit/internals/utils';
 import { coerce, major } from 'semver';
 
 export function getConfigFilePath(tree: Tree, configDir: string) {

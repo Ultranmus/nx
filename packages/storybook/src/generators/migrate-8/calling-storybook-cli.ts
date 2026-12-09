@@ -1,8 +1,8 @@
 import {
   detectPackageManager,
   getPackageManagerCommand,
-  output,
-} from '@nx/devkit';
+} from '@nx/devkit/workspace';
+import { output } from '@nx/devkit/utils';
 import { execSync } from 'child_process';
 import { Schema } from './schema';
 

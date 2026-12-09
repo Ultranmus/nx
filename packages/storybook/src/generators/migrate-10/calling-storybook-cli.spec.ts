@@ -2,7 +2,7 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'fs';
 import { tmpdir } from 'os';
 import { join } from 'path';
 import { execSync } from 'child_process';
-import { output } from '@nx/devkit';
+import { output } from '@nx/devkit/utils';
 import { callUpgrade, checkStorybookInstalled } from './calling-storybook-cli';
 
 let workspace: string;
@@ -12,8 +12,8 @@ vi.mock('child_process', async (importOriginal) => ({
   execSync: vi.fn(),
 }));
 
-vi.mock('@nx/devkit', async () => ({
-  ...(await vi.importActual<any>('@nx/devkit')),
+vi.mock('@nx/devkit/workspace', async () => ({
+  ...(await vi.importActual<any>('@nx/devkit/workspace')),
   detectPackageManager: vi.fn(() => 'npm'),
   get workspaceRoot() {
     return workspace;

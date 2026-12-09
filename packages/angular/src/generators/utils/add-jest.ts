@@ -1,10 +1,10 @@
 import {
   addDependenciesToPackageJson,
   ensurePackage,
-  joinPathFragments,
   updateJson,
   type Tree,
-} from '@nx/devkit';
+} from '@nx/devkit/generators';
+import { joinPathFragments } from '@nx/devkit/utils';
 import { nxVersion } from '../../utils/versions';
 import { getInstalledAngularVersionInfo, versions } from './version-utils';
 

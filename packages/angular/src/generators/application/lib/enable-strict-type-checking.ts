@@ -1,5 +1,5 @@
-import type { Tree } from '@nx/devkit';
-import { updateJson } from '@nx/devkit';
+import type { Tree } from '@nx/devkit/generators';
+import { updateJson } from '@nx/devkit/generators';
 import { getInstalledAngularVersionInfo } from '../../utils/version-utils';
 import type { NormalizedSchema } from './normalized-schema';
 

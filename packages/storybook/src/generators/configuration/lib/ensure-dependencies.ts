@@ -1,9 +1,9 @@
 import {
   addDependenciesToPackageJson,
-  detectPackageManager,
   readJson,
   type Tree,
-} from '@nx/devkit';
+} from '@nx/devkit/generators';
+import { detectPackageManager } from '@nx/devkit/workspace';
 import {
   getInstalledStorybookVersion,
   storybookMajorVersion,

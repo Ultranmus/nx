@@ -1,10 +1,9 @@
+import { addProjectConfiguration, Tree } from '@nx/devkit/generators';
 import {
-  addProjectConfiguration,
   getPackageManagerCommand,
-  output,
   ProjectConfiguration,
-  Tree,
-} from '@nx/devkit';
+} from '@nx/devkit/workspace';
+import { output } from '@nx/devkit/utils';
 import { createTreeWithEmptyWorkspace } from '@nx/devkit/testing';
 import * as _allProjects from './test-configs/all-projects.json';
 import {

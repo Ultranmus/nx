@@ -1,4 +1,5 @@
-import { formatFiles, logger, readJson, Tree, output } from '@nx/devkit';
+import { formatFiles, readJson, Tree } from '@nx/devkit/generators';
+import { logger, output } from '@nx/devkit/utils';
 
 import { callUpgrade, checkStorybookInstalled } from './calling-storybook-cli';
 import { Schema } from './schema';

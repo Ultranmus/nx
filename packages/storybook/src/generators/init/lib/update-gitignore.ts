@@ -1,4 +1,4 @@
-import { Tree } from '@nx/devkit';
+import { Tree } from '@nx/devkit/generators';
 
 export function updateGitignore(tree: Tree) {
   if (!tree.exists('.gitignore')) {

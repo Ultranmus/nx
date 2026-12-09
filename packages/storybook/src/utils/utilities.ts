@@ -1,5 +1,6 @@
-import { TargetConfiguration, Tree } from '@nx/devkit';
-import type { TypescriptAst } from '@nx/devkit/internal';
+import { TargetConfiguration } from '@nx/devkit/workspace';
+import { Tree } from '@nx/devkit/generators';
+import type { TypescriptAst } from '@nx/devkit/internals/js';
 import { findNodes } from '@nx/js';
 import { ensureTypescript } from '@nx/js/internal';
 import type * as ts from 'typescript';
