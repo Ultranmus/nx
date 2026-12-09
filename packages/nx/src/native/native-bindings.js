@@ -916,6 +916,7 @@ module.exports.nativeExperimentEnabled = nativeBinding.nativeExperimentEnabled
 module.exports.notifyTaskInputs = nativeBinding.notifyTaskInputs
 module.exports.notifyTaskOutputs = nativeBinding.notifyTaskOutputs
 module.exports.openUrl = nativeBinding.openUrl
+module.exports.parseMaxCacheSize = nativeBinding.parseMaxCacheSize
 module.exports.parseTaskStatus = nativeBinding.parseTaskStatus
 module.exports.readShebangHeaders = nativeBinding.readShebangHeaders
 module.exports.registerBatch = nativeBinding.registerBatch

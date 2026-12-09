@@ -1320,15 +1320,20 @@ export interface NxWorkspaceFilesExternals {
  */
 export declare function openUrl(url: string): boolean
 
+/** The parts of nx.json the orchestrator reads */
+export interface OrchestratorNxJson {
+  maxCacheSize?: string | number
+}
+
 export interface OrchestratorOptions {
   /** Something in JS listens for task pids, in `task_io` */
   notifyTaskPids: boolean
   /** Something in JS listens for task hash inputs, in `task_io` */
   collectTaskInputs: boolean
   workspaceRoot: string
-  /** `cacheDir`, and `resolveMaxCacheSize`: 0 is unlimited */
+  /** `cacheDir` */
   cacheDirectory: string
-  maxCacheSize: number
+  nxJson: OrchestratorNxJson
   lifeCycles: LifeCyclesOptions
   /** `process.execPath` */
   execPath: string
@@ -1398,6 +1403,12 @@ export interface OutputFile {
    */
   stamp: string
 }
+
+/**
+ * `parseMaxCacheSize`: a number with an optional unit (KB, MB, GB). A number
+ * counts as JS's string for it, as `toString()` makes one
+ */
+export declare function parseMaxCacheSize(maxCacheSize: number | string): number
 
 export declare function parseTaskStatus(stringStatus: string): TaskStatus
 
