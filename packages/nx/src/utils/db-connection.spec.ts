@@ -8,6 +8,7 @@ import {
 vi.mock('../native', () => ({
   connectToNxDb: vi.fn(() => ({})),
   closeDbConnection: vi.fn(),
+  closeOrchestratorDbConnections: vi.fn(),
 }));
 
 vi.mock('./cache-directory', () => ({

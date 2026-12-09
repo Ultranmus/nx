@@ -742,6 +742,9 @@ export interface ChangeBatch {
 
 export declare function closeDbConnection(connection: ExternalObject<NxDbConnection>): void
 
+/** Closes the orchestrators' connections, as `removeDbConnections` closes JS's */
+export declare function closeOrchestratorDbConnections(): void
+
 /** What `endCommand` wrote before a life cycle threw, and what it threw */
 export interface CommandEnd {
   writes: Array<LifeCycleWrite>
