@@ -120,9 +120,10 @@ export function toRustProjectGraph(
         parallelism: targetConfig.parallelism,
         executorProject: findExecutorProject(targetConfig.executor),
         // Validated only where tasks read it
-        readyWhen: targetConfig.continuous
-          ? knownReadyWhenKeys(targetConfig.readyWhen)
-          : undefined,
+        readyWhen:
+          targetConfig.continuous === true
+            ? knownReadyWhenKeys(targetConfig.readyWhen)
+            : undefined,
         nonAtomizedTarget: stringOrUndefined(
           targetConfig.metadata?.nonAtomizedTarget
         ),
@@ -178,8 +179,8 @@ const READY_WHEN_KEYS = [
 ] as const;
 
 /**
- * The graph validated these keys' types when it was built; any other key is
- * dropped so copying it into Rust cannot throw.
+ * The graph validated these keys' types when it was built, but `host` only
+ * beside `port`; any other key is dropped so copying it into Rust cannot throw.
  */
 function knownReadyWhenKeys(readyWhen: unknown): Target['readyWhen'] {
   if (readyWhen === null) {
@@ -191,8 +192,12 @@ function knownReadyWhenKeys(readyWhen: unknown): Target['readyWhen'] {
   const config = readyWhen as Record<string, unknown>;
   const known: Record<string, unknown> = {};
   for (const key of READY_WHEN_KEYS) {
-    if (config[key] !== undefined) {
-      known[key] = config[key];
+    const value = config[key];
+    if (
+      value !== undefined &&
+      (key !== 'host' || typeof value === 'string' || typeof value === 'number')
+    ) {
+      known[key] = value;
     }
   }
   return known as Target['readyWhen'];
