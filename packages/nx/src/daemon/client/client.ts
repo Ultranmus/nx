@@ -2028,6 +2028,6 @@ export function daemonProcessException(
   return error;
 }
 
-export function errorMessage(e: unknown): string {
+function errorMessage(e: unknown): string {
   return e instanceof Error ? e.message : String(e);
 }
