@@ -82,8 +82,9 @@ export const ESLINT_V10_FLOORS = {
 };
 
 function declaresPackageWithoutEslintV10Support(tree: Tree): boolean {
-  // @nx/angular picks angular-eslint from the declared version, which can be a
-  // lower major than the resolved one (`>=20.0.0 <22.0.0` with 21 installed).
+  // Without an install the range admits, @nx/angular picks angular-eslint from
+  // the first version written in the range, which can be below the range's
+  // minimum (`>20.x <22`).
   const angularVersions = [
     getResolvedPackageVersion(tree, '@angular/core'),
     getDeclaredPackageVersion(tree, '@angular/core'),
