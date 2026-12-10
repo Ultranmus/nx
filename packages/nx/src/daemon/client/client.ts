@@ -1916,19 +1916,6 @@ export class DaemonClient {
   }
 }
 
-export const daemonClient: DaemonClient = createDaemonClient();
-
-function createDaemonClient(): DaemonClient {
-  // The WASM build has no Rust daemon client.
-  if (IS_WASM || !nativeExperimentEnabled()) {
-    return new DaemonClient();
-  }
-  // Required here: native-client.ts extends DaemonClient, which must exist first.
-  const { NativeDaemonClient } =
-    require('./native-client') as typeof import('./native-client');
-  return new NativeDaemonClient();
-}
-
 let warnedAboutDisabledMarker = false;
 
 function warnDaemonDisabledByMarker(reason: string) {
@@ -1956,10 +1943,6 @@ function warnDaemonDisabledByMarker(reason: string) {
 /** Exported for tests: the warning fires once per process. */
 export function resetDisabledMarkerWarningForTesting() {
   warnedAboutDisabledMarker = false;
-}
-
-export function isDaemonEnabled() {
-  return daemonClient.enabled();
 }
 
 function isDocker() {
