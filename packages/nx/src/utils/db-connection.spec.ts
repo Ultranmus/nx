@@ -1,4 +1,7 @@
-import { closeDbConnection, connectToNxDb } from '../native';
+import {
+  closeDbConnections,
+  getDbConnection as getNativeDbConnection,
+} from '../native';
 import {
   getDbConnection,
   getLocalDbConnection,
@@ -6,9 +9,8 @@ import {
 } from './db-connection';
 
 vi.mock('../native', () => ({
-  connectToNxDb: vi.fn(() => ({})),
-  closeDbConnection: vi.fn(),
-  closeOrchestratorDbConnections: vi.fn(),
+  getDbConnection: vi.fn(() => ({})),
+  closeDbConnections: vi.fn(),
 }));
 
 vi.mock('./cache-directory', () => ({
@@ -39,7 +41,7 @@ describe.each([
 
       getConnection();
 
-      expect(connectToNxDb).toHaveBeenCalledWith(directory, undefined);
+      expect(getNativeDbConnection).toHaveBeenCalledWith(directory, undefined);
     }
   );
 
@@ -48,7 +50,7 @@ describe.each([
 
     getConnection();
 
-    expect(connectToNxDb).toHaveBeenCalledWith(directory, 'ci');
+    expect(getNativeDbConnection).toHaveBeenCalledWith(directory, 'ci');
   });
 
   it('prefers an explicit name over NX_DB_NAME', () => {
@@ -56,41 +58,28 @@ describe.each([
 
     getConnection({ dbName: 'custom' });
 
-    expect(connectToNxDb).toHaveBeenCalledWith(directory, 'custom');
+    expect(getNativeDbConnection).toHaveBeenCalledWith(directory, 'custom');
   });
 
-  it('reuses a connection for the same resolved name', () => {
-    vi.stubEnv('NX_DB_NAME', 'ci');
-
-    const connection = getConnection();
-
-    expect(getConnection({ dbName: 'ci' })).toBe(connection);
-    expect(connectToNxDb).toHaveBeenCalledTimes(1);
-  });
-
-  it('opens separate connections when NX_DB_NAME changes', () => {
-    vi.stubEnv('NX_DB_NAME', 'first');
-    const first = getConnection();
-    vi.stubEnv('NX_DB_NAME', 'second');
-    const second = getConnection();
-
-    expect(first).not.toBe(second);
-    expect(connectToNxDb).toHaveBeenCalledTimes(2);
-    expect(connectToNxDb).toHaveBeenLastCalledWith(directory, 'second');
-
+  it('closes every connection through the native cache', () => {
     removeDbConnections();
-    expect(closeDbConnection).toHaveBeenCalledTimes(2);
-    expect(closeDbConnection).toHaveBeenCalledWith(first);
-    expect(closeDbConnection).toHaveBeenCalledWith(second);
+
+    expect(closeDbConnections).toHaveBeenCalledTimes(1);
   });
 
   it('keeps the name "default" distinct from the machine default', () => {
-    const machineDefault = getConnection();
+    getConnection();
     vi.stubEnv('NX_DB_NAME', 'default');
-    const namedDefault = getConnection();
+    getConnection();
 
-    expect(namedDefault).not.toBe(machineDefault);
-    expect(connectToNxDb).toHaveBeenCalledTimes(2);
-    expect(connectToNxDb).toHaveBeenLastCalledWith(directory, 'default');
+    expect(getNativeDbConnection).toHaveBeenNthCalledWith(
+      1,
+      directory,
+      undefined
+    );
+    expect(getNativeDbConnection).toHaveBeenLastCalledWith(
+      directory,
+      'default'
+    );
   });
 });

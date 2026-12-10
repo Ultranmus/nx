@@ -1,16 +1,12 @@
 import {
-  closeDbConnection,
-  closeOrchestratorDbConnections,
-  connectToNxDb,
-  ExternalObject,
+  closeDbConnections,
+  getDbConnection as getNativeDbConnection,
 } from '../native';
 import {
   sharedDataDirectory,
   workspaceDataDirectoryForWorkspace,
 } from './cache-directory';
 import { workspaceRoot } from './workspace-root';
-
-const dbConnectionMap = new Map<string, ExternalObject<any>>();
 
 /**
  * Where the shared DB lives, resolved once per process.
@@ -36,11 +32,7 @@ export function getDbConnection(
   opts.directory ??= sharedWorkspaceDataDirectory(workspaceRoot);
   const directory = opts.directory;
   const dbName = opts.dbName ?? (process.env.NX_DB_NAME || undefined);
-  const key = JSON.stringify([directory, dbName]);
-  const connection = getEntryOrSet(dbConnectionMap, key, () =>
-    connectToNxDb(directory, dbName)
-  );
-  return connection;
+  return getNativeDbConnection(directory, dbName);
 }
 
 /**
@@ -56,34 +48,12 @@ export function getLocalDbConnection(
 ) {
   const directory = workspaceDataDirectoryForWorkspace(workspaceRoot);
   const dbName = opts.dbName ?? (process.env.NX_DB_NAME || undefined);
-  const key = JSON.stringify([directory, dbName]);
-  const connection = getEntryOrSet(dbConnectionMap, key, () =>
-    connectToNxDb(directory, dbName)
-  );
-  return connection;
+  return getNativeDbConnection(directory, dbName);
 }
 
 export function removeDbConnections() {
-  for (const connection of dbConnectionMap.values()) {
-    closeDbConnection(connection);
-  }
-  dbConnectionMap.clear();
-  // Absent under WASM, which has no native orchestrator
-  closeOrchestratorDbConnections?.();
+  // Absent under WASM, which has no db
+  closeDbConnections?.();
 }
 
 process.on('exit', removeDbConnections);
-
-function getEntryOrSet<TKey, TVal>(
-  map: Map<TKey, TVal>,
-  key: TKey,
-  defaultValue: () => TVal
-) {
-  const existing = map.get(key);
-  if (existing) {
-    return existing;
-  }
-  const val = defaultValue();
-  map.set(key, val);
-  return val;
-}

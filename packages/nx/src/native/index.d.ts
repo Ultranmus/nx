@@ -739,8 +739,11 @@ export interface ChangeBatch {
 
 export declare function closeDbConnection(connection: ExternalObject<NxDbConnection>): void
 
-/** Closes the orchestrators' connections, as `removeDbConnections` closes JS's */
-export declare function closeOrchestratorDbConnections(): void
+/**
+ * Closes every connection `getDbConnection` opened; SQLite checkpoints the WAL
+ * when the last connection to a file closes
+ */
+export declare function closeDbConnections(): void
 
 /** What `endCommand` wrote before a life cycle threw, and what it threw */
 export interface CommandEnd {
@@ -934,6 +937,8 @@ export declare function flushTerminal(): void
 export declare function formatDuration(ms: number): string
 
 export declare function getBinaryTarget(): string
+
+export declare function getDbConnection(directory: string, dbName?: string | undefined | null): ExternalObject<NxDbConnection>
 
 /**
  * A tenth of the filesystem that holds `cache_path`, asked of that one
