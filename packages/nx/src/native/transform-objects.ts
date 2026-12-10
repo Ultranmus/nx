@@ -193,10 +193,7 @@ function knownReadyWhenKeys(readyWhen: unknown): Target['readyWhen'] {
   const known: Record<string, unknown> = {};
   for (const key of READY_WHEN_KEYS) {
     const value = config[key];
-    if (
-      value !== undefined &&
-      (key !== 'host' || typeof value === 'string' || typeof value === 'number')
-    ) {
+    if (value !== undefined && (key !== 'host' || typeof value === 'string')) {
       known[key] = value;
     }
   }
